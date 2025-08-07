@@ -1,5 +1,7 @@
 # SONiC make file
 
+$(info "..................................Makefile is called...........................................")
+
 NOJESSIE ?= 1
 NOSTRETCH ?= 1
 NOBUSTER ?= 0
@@ -35,13 +37,17 @@ BUILD_BOOKWORM=1
 endif
 
 PLATFORM_PATH := platform/$(if $(PLATFORM),$(PLATFORM),$(CONFIGURED_PLATFORM))
+$(info "..................................Platform path: $(PLATFORM_PATH)...........................................")
 PLATFORM_CHECKOUT := platform/checkout
 PLATFORM_CHECKOUT_FILE := $(PLATFORM_CHECKOUT)/$(PLATFORM).ini
+$(info "..................................Platform path: $(PLATFORM_CHECKOUT_FILE)...........................................")
 ifeq ($(SMARTSWITCH),1)
 PLATFORM_CHECKOUT_FILE := $(PLATFORM_CHECKOUT)/$(PLATFORM)-smartswitch.ini
 endif
 PLATFORM_CHECKOUT_CMD := $(shell if [ -f $(PLATFORM_CHECKOUT_FILE) ]; then PLATFORM_PATH=$(PLATFORM_PATH) j2 $(PLATFORM_CHECKOUT)/template.j2 $(PLATFORM_CHECKOUT_FILE); fi)
 MAKE_WITH_RETRY := ./scripts/run_with_retry $(MAKE)
+$(info "..................................Platform path: $(MAKE_WITH_RETRY)...........................................")
+$(info "..................................Before making: $@ ...........................................")
 
 %::
 	@echo "+++ --- Making $@ --- +++"
@@ -87,6 +93,7 @@ ifeq ($(NOBUSTER), 0)
 endif
 
 init reset:
+	$(info "..................................is it init reset ...........................................")
 	@echo "+++ Making $@ +++"
 	$(MAKE) -f Makefile.work $@
 
